@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saurabh | Cosmic World 3D Experience</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Rajdhani:wght@600;700&display=swap');
+
+        body {
+            background-color: #020208;
+            color: #ffffff;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+            user-select: none;
+        }
+
+        h1, h2, h3, .brand-text {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Glassmorphism Panel */
+        .glass-box {
+            background: rgba(8, 12, 28, 0.75);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(0, 242, 254, 0.3);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.15);
+        }
+
+        /* 3D Canvas Container */
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1;
+        }
+
+        /* Page Content Overlay */
+        .page-content {
+            position: relative;
+            z-index: 10;
+            display: none;
+            min-height: 85vh;
+            animation: warpIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes warpIn {
+            0% { opacity: 0; transform: scale(0.8) translateY(50px); filter: blur(10px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0); }
+        }
+
+        .click-hint {
+            animation: pulse 1.5s infinite alternate;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.08); opacity: 1; text-shadow: 0 0 15px #00f2fe; }
+        }
+    </style>
+</head>
+<body class="relative min-h-screen">
+
+    <!-- Interactive 3D Canvas Background -->
+    <div id="canvas-container"></div>
+
+    <!-- Navigation Header -->
+    <nav class="fixed top-0 left-0 w-full z-50 glass-box px-6 py-4 flex justify-between items-center border-b border-cyan-500/20">
+        <div class="brand-text text-xl md:text-2xl font-black tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-yellow-400">
+            SAURABH <span class="text-xs text-yellow-400 block tracking-normal">WORLD STONE STUDIO</span>
+        </div>
+
+        <!-- Desktop Nav Buttons -->
+        <div class="hidden md:flex space-x-6 text-sm font-bold tracking-wider">
+            <button onclick="triggerWorldWarp('home')" class="hover:text-cyan-400 transition">HOME STONE</button>
+            <button onclick="triggerWorldWarp('services')" class="hover:text-cyan-400 transition">SERVICES</button>
+            <button onclick="triggerWorldWarp('portfolio')" class="hover:text-cyan-400 transition">PORTFOLIO</button>
+            <button onclick="triggerWorldWarp('about')" class="hover:text-cyan-400 transition">ABOUT</button>
+            <button onclick="triggerWorldWarp('contact')" class="hover:text-cyan-400 transition">CONTACT</button>
+        </div>
+
+        <!-- Mobile Drawer Toggle -->
+        <button id="menu-btn" class="md:hidden text-cyan-400 text-3xl">☰</button>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden fixed inset-0 bg-black/95 z-40 flex flex-col items-center justify-center space-y-8 text-2xl font-bold brand-text">
+        <button onclick="triggerWorldWarp('home'); toggleMobile();" class="text-cyan-400">HOME STONE</button>
+        <button onclick="triggerWorldWarp('services'); toggleMobile();">SERVICES</button>
+        <button onclick="triggerWorldWarp('portfolio'); toggleMobile();">PORTFOLIO</button>
+        <button onclick="triggerWorldWarp('about'); toggleMobile();">ABOUT</button>
+        <button onclick="triggerWorldWarp('contact'); toggleMobile();">CONTACT</button>
+    </div>
+
+    <!-- MAIN PAGES CONTAINER -->
+    <main class="pt-28 pb-16 px-4 md:px-12 max-w-7xl mx-auto">
+
+        <!-- 1. HOME SECTION -->
+        <section id="home" class="page-content active">
+            <div class="flex flex-col items-center justify-center text-center mt-12 pointer-events-none">
+                <span class="text-cyan-400 font-bold tracking-widest text-sm mb-2 uppercase">Interactive 3D Universe</span>
+                <h1 class="text-4xl md:text-7xl font-black mb-4 tracking-tight">
+                    WELCOME TO <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-yellow-400">SAURABH'S REALM</span>
+                </h1>
+                
+                <!-- CLICK THE STONE INSTRUCTION -->
+                <div class="click-hint my-8 p-4 rounded-xl border border-yellow-400/50 bg-yellow-400/10 backdrop-blur-md">
+                    <p class="text-yellow-400 font-bold text-lg md:text-xl">
+                        💎 TOUCH / CLICK THE 3D WORLD STONE TO TELEPORT 💎
+                    </p>
+                    <p class="text-gray-300 text-xs mt-1">(Screen ke beech wale 3D Stone par click karo sound effect ke saath agle page par jane ke liye!)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SERVICES SECTION -->
+        <section id="services" class="page-content">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-black text-cyan-400 mb-2">SERVICES WORLD</h2>
+                <p class="text-gray-400">World Stone Magic Unlocked!</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-box p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold text-yellow-400 mb-2">⚡ 3D Web Apps</h3>
+                    <p class="text-gray-300">Three.js aur Sound FX ke sath magical digital experiences creation.</p>
+                </div>
+                <div class="glass-box p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold text-cyan-400 mb-2">💻 Full-Stack Architecture</h3>
+                    <p class="text-gray-300">Fast, ultra-secure backend solutions Node.js aur Cloud ke sath.</p>
+                </div>
+                <div class="glass-box p-6 rounded-2xl">
+                    <h3 class="text-xl font-bold text-yellow-400 mb-2">📱 Mobile-First UI</h3>
+                    <p class="text-gray-300">Smooth touch gestures aur responsive 3D layouts for Android & iOS.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. PORTFOLIO SECTION -->
+        <section id="portfolio" class="page-content">
+            <div class="text-center mb-8">
+                <h2 class="text-4xl font-black text-yellow-400 mb-2">PORTFOLIO REALM</h2>
+                <p class="text-gray-400">Khatarnak Creations Built by Saurabh.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="glass-box p-6 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-cyan-400 mb-2">Cosmic 3D E-Commerce</h3>
+                    <p class="text-gray-300 mb-4">Interactive 3D product view with sound feedback on touch.</p>
+                    <span class="text-xs bg-cyan-950 text-cyan-400 px-3 py-1 rounded-full border border-cyan-800">Three.js / Web Audio API</span>
+                </div>
+                <div class="glass-box p-6 rounded-2xl">
+                    <h3 class="text-2xl font-bold text-yellow-400 mb-2">Sci-Fi SaaS Dashboard</h3>
+                    <p class="text-gray-300 mb-4">Next-gen admin panel with audio-visual data metrics.</p>
+                    <span class="text-xs bg-yellow-950 text-yellow-400 px-3 py-1 rounded-full border border-yellow-800">Full-Stack / Tailwind</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. ABOUT SECTION -->
+        <section id="about" class="page-content">
+            <div class="max-w-2xl mx-auto glass-box p-8 rounded-2xl text-center">
+                <h2 class="text-4xl font-black text-cyan-400 mb-4">ABOUT SAURABH</h2>
+                <p class="text-gray-300 text-lg leading-relaxed mb-6">
+                    Mera naam **Saurabh** hai. Main simple static websites nahi banata, main interactive 3D Web Worlds ready karta hoon jisme sound effects, dynamic stone animations, aur smooth response hota hai.
+                </p>
+                <div class="flex justify-around text-yellow-400 font-bold text-lg border-t border-gray-800 pt-4">
+                    <div>3D Engine: 95%</div>
+                    <div>Full-Stack: 90%</div>
+                    <div>UI/UX: 92%</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. CONTACT SECTION -->
+        <section id="contact" class="page-content">
+            <div class="max-w-xl mx-auto glass-box p-8 rounded-2xl">
+                <h2 class="text-3xl font-black text-yellow-400 mb-6 text-center">TRANSMIT MESSAGE</h2>
+                <div class="space-y-4 mb-6">
+                    <p class="text-center text-lg">📞 Phone: <a href="tel:7988715377" class="text-cyan-400 font-bold underline">+91 7988715377</a></p>
+                    <p class="text-center text-lg">✉️ Email: <a href="mailto:sourabhrhtk@gmail.com" class="text-yellow-400 font-bold underline">sourabhrhtk@gmail.com</a></p>
+                </div>
+                <form onsubmit="event.preventDefault(); playSoundEffect('success'); alert('Message Transmitted!');" class="space-y-4">
+                    <input type="text" placeholder="Your Name" required class="w-full bg-black/60 border border-gray-700 p-3 rounded-lg text-white outline-none focus:border-cyan-400">
+                    <textarea rows="3" placeholder="Message" required class="w-full bg-black/60 border border-gray-700 p-3 rounded-lg text-white outline-none focus:border-cyan-400"></textarea>
+                    <button type="submit" class="w-full py-3 bg-gradient-to-r from-cyan-400 to-yellow-400 text-black font-extrabold rounded-lg hover:scale-105 transition">
+                        SEND SIGNAL
+                    </button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="fixed bottom-0 left-0 w-full text-center py-3 bg-black/80 backdrop-blur-md border-t border-gray-900 text-gray-500 text-xs z-30">
+        © SAURABH | Click the World Stone to Navigate
+    </footer>
+
+    <!-- 3D ENGINE, SOUND ENGINE & RAYCASTER LOGIC -->
+    <script>
+        // --- 1. WEB AUDIO API SYNTHESIZER (No external MP3 files needed!) ---
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSoundEffect(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            if (type === 'warp') {
+                // Futuristic Sci-Fi Teleport Sound
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(800, audioCtx.currentTime + 0.4);
+                gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.4);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.4);
+            } else if (type === 'success') {
+                // High Pitch Confirmation Sound
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(400, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(800, audioCtx.currentTime + 0.1);
+                gain.gain.setValueAtTime(0.2, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                osc.start();
+                osc.stop(audioCtx.currentTime + 0.3);
+            }
+        }
+
+        // --- 2. MULTI-PAGE WARP ROUTER ---
+        const pages = ['home', 'services', 'portfolio', 'about', 'contact'];
+        let currentPageIndex = 0;
+
+        function triggerWorldWarp(targetPage) {
+            playSoundEffect('warp');
+
+            // Fast Spin 3D Stone Animation on Click
+            isWarping = true;
+
+            setTimeout(() => {
+                document.querySelectorAll('.page-content').forEach(p => p.classList.remove('active'));
+                document.getElementById(targetPage).classList.add('active');
+                currentPageIndex = pages.indexOf(targetPage);
+                isWarping = false;
+            }, 300);
+        }
+
+        function toggleMobile() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+        document.getElementById('menu-btn').addEventListener('click', toggleMobile);
+
+        // --- 3. THREE.JS 3D WORLD STONE & RAYCASTING ---
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+
+        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+        camera.position.z = 4;
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+        container.appendChild(renderer.domElement);
+
+        // CREATE WORLD STONE (Magical Dodecahedron)
+        const stoneGeo = new THREE.DodecahedronGeometry(1.2, 0);
+        const stoneMat = new THREE.MeshBasicMaterial({
+            color: 0x00f2fe,
+            wireframe: true
+        });
+        const worldStone = new THREE.Mesh(stoneGeo, stoneMat);
+        scene.add(worldStone);
+
+        // Inner Glowing Core
+        const coreGeo = new THREE.IcosahedronGeometry(0.6, 1);
+        const coreMat = new THREE.MeshBasicMaterial({ color: 0xffd700, wireframe: true });
+        const innerCore = new THREE.Mesh(coreGeo, coreMat);
+        scene.add(innerCore);
+
+        // Floating Cosmic Dust Particles
+        const particleCount = 800;
+        const posArray = new Float32Array(particleCount * 3);
+        for(let i=0; i<particleCount*3; i++) {
+            posArray[i] = (Math.random() - 0.5) * 12;
+        }
+        const particlesGeo = new THREE.BufferGeometry();
+        particlesGeo.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+        const particlesMat = new THREE.PointsMaterial({ size: 0.015, color: 0x00f2fe });
+        const starField = new THREE.Points(particlesGeo, particlesMat);
+        scene.add(starField);
+
+        // RAYCASTER (Detecting Click/Touch on 3D Stone)
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        let isWarping = false;
+
+        function checkStoneIntersection(clientX, clientY) {
+            mouse.x = (clientX / window.innerWidth) * 2 - 1;
+            mouse.y = -(clientY / window.innerHeight) * 2 + 1;
+
+            raycaster.setFromCamera(mouse, camera);
+            const intersects = raycaster.intersectObjects([worldStone, innerCore]);
+
+            if (intersects.length > 0) {
+                // Stone is touched/clicked! Switch to next page in sequence
+                const nextPage = pages[(currentPageIndex + 1) % pages.length];
+                triggerWorldWarp(nextPage);
+            }
+        }
+
+        window.addEventListener('click', (e) => checkStoneIntersection(e.clientX, e.clientY));
+        window.addEventListener('touchstart', (e) => {
+            if(e.touches.length > 0) {
+                checkStoneIntersection(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        });
+
+        // Window Resize Event
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        // Animation Loop
+        function animate() {
+            requestAnimationFrame(animate);
+
+            if (isWarping) {
+                // Warp Speed Spin!
+                worldStone.rotation.y += 0.15;
+                worldStone.rotation.x += 0.15;
+                innerCore.rotation.y -= 0.2;
+            } else {
+                // Normal Smooth Rotation
+                worldStone.rotation.y += 0.005;
+                worldStone.rotation.x += 0.003;
+                innerCore.rotation.y -= 0.008;
+            }
+
+            starField.rotation.y -= 0.0005;
+
+            // Change Stone Colors dynamically according to pages
+            const colors = [0x00f2fe, 0xffd700, 0xff007f, 0x00ff88, 0x9900ff];
+            worldStone.material.color.setHex(colors[currentPageIndex]);
+
+            renderer.render(scene, camera);
+        }
+
+        animate();
+    </script>
+</body>
+</html>
